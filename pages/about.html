@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre el Proyecto | TESCo Tech Store</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/cart.css">
+
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, #1a4a8f 100%);
+      padding: 5rem 0 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: '🎓';
+      position: absolute;
+      font-size: 300px;
+      opacity: 0.05;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .about-hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .about-badge {
+      display: inline-block;
+      padding: .5rem 1.5rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      color: rgba(255,255,255,0.9);
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-section {
+      background: white;
+      padding: 4rem 0;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+
+    .info-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      border: 2px solid var(--color-gray-200);
+      transition: all .3s ease;
+    }
+
+    .info-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px);
+    }
+
+    .info-icon {
+      font-size: 60px;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: .75rem;
+    }
+
+    .info-desc {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .team-section {
+      background: var(--color-gray-50);
+      padding: 4rem 0;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: all .3s ease;
+    }
+
+    .team-card:hover {
+      box-shadow: var(--shadow-xl);
+      transform: translateY(-6px);
+    }
+
+    .team-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+    }
+
+    .team-info {
+      padding: 1.5rem 1rem;
+    }
+
+    .team-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: .25rem;
+    }
+
+    .team-role {
+      font-size: .8rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: .5rem;
+    }
+
+    .team-desc {
+      font-size: .78rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .tech-section {
+      background: white;
+      padding: 4rem 0;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tech-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 16px;
+      background: var(--color-gray-50);
+      border: 2px solid transparent;
+      transition: all .3s ease;
+    }
+
+    .tech-card:hover {
+      border-color: var(--color-primary);
+      background: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tech-icon { font-size: 48px; margin-bottom: 1rem; }
+    .tech-name { font-weight: 700; margin-bottom: .5rem; color: var(--text-primary); }
+    .tech-desc { font-size: .8rem; color: var(--text-muted); }
+
+    .timeline-section {
+      background: var(--color-gray-50);
+      padding: 4rem 0;
+    }
+
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--color-primary);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .timeline-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      border: 3px solid white;
+      box-shadow: 0 0 0 3px var(--color-primary);
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: .5rem;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .timeline-content {
+      flex: 1;
+      max-width: calc(50% - 2rem);
+      background: white;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-date {
+      font-size: .75rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: .5rem;
+    }
+
+    .timeline-title {
+      font-weight: 700;
+      margin-bottom: .5rem;
+    }
+
+    .timeline-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+    }
+
+    .stats-section {
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      padding: 4rem 0;
+      text-align: center;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+    }
+
+    .stat-box {
+      color: white;
+    }
+
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+
+    .stat-label {
+      font-size: .9rem;
+      opacity: .8;
+    }
+
+    @media (max-width: 1024px) {
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .tech-grid { grid-template-columns: repeat(2, 1fr); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+      .timeline::before { left: 20px; }
+      .timeline-item { flex-direction: column !important; padding-left: 50px; }
+      .timeline-dot { left: 20px; }
+      .timeline-content { max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      .team-grid, .tech-grid, .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-logo">T</div>
+      <div class="brand-text">
+        <span class="brand-name">TESCo Tech</span>
+        <span class="brand-tagline">Tienda Universitaria</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <div class="search-bar-inner">
+        <select class="search-select" aria-label="Categoría">
+          <option value="">Todas</option>
+          <option value="laptops">Laptops</option>
+          <option value="smartphones">Smartphones</option>
+          <option value="auriculares">Auriculares</option>
+          <option value="gaming">Gaming</option>
+          <option value="tablets">Tablets</option>
+          <option value="accesorios">Accesorios</option>
+        </select>
+        <input type="search" class="search-input" placeholder="Busca laptops, smartphones, auriculares..." aria-label="Buscar productos">
+        <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Cerrar búsqueda">✕</button>
+        <button type="button" class="search-btn" aria-label="Buscar">
+          🔍 <span class="hidden-mobile">Buscar</span>
+        </button>
+      </div>
+      <div class="search-suggestions"></div>
+    </div>
+    <nav class="navbar-actions">
+      <button class="nav-action" onclick="toggleWishlistPanel()" aria-label="Favoritos">
+        <span class="nav-action-icon">🤍</span>
+        <span>Favoritos</span>
+        <span class="nav-action-badge wishlist-count" style="display:none">0</span>
+      </button>
+      <button class="nav-action" onclick="openUserMenu()" aria-label="Mi cuenta">
+        <span class="nav-action-icon">👤</span>
+        <span>Cuenta</span>
+      </button>
+      <button class="nav-action" onclick="openCart()" aria-label="Carrito de compras">
+        <span class="nav-action-icon">🛒</span>
+        <span>Carrito</span>
+        <span class="nav-action-badge cart-count" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu (desplegado desde el botón Menú del dock) -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <div class="mobile-menu-header">
+    <div class="flex items-center gap-3">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:16px;">T</div>
+      <span style="font-weight:800;font-size:1.1rem;">TESCo Tech</span>
+    </div>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-link">🏠 Inicio</a>
+    <div class="mobile-nav-link mobile-nav-parent" style="cursor:pointer">
+      💻 Laptops <span class="mobile-nav-arrow" style="transition:transform 0.3s">›</span>
+    </div>
+    <div class="mobile-nav-sub">
+      <a href="products.html?cat=laptops" class="mobile-nav-sub-link">Todas las Laptops</a>
+      <a href="products.html?cat=laptops&uso=gaming" class="mobile-nav-sub-link">Gaming</a>
+      <a href="products.html?cat=laptops&uso=estudio" class="mobile-nav-sub-link">Para Estudiantes</a>
+      <a href="products.html?cat=laptops&brand=apple" class="mobile-nav-sub-link">Apple MacBook</a>
+    </div>
+    <a href="products.html?cat=smartphones" class="mobile-nav-link">📱 Smartphones</a>
+    <a href="products.html?cat=auriculares" class="mobile-nav-link">🎧 Audio & Auriculares</a>
+    <a href="products.html?cat=gaming" class="mobile-nav-link">🎮 Gaming</a>
+    <a href="products.html?cat=tablets" class="mobile-nav-link">📲 Tablets</a>
+    <a href="products.html?cat=accesorios" class="mobile-nav-link">🔌 Accesorios</a>
+    <a href="products.html?filter=deals" class="mobile-nav-link" style="color:var(--color-secondary)">🔥 Ofertas del Día</a>
+    <a href="about.html" class="mobile-nav-link">🎓 Sobre el Proyecto</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <div class="mobile-user-info" style="cursor:pointer">
+      <div class="mobile-avatar">👤</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem;">Mi Cuenta</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Inicia sesión para más beneficios</div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button class="btn btn-outline w-full" style="font-size:.8rem;" onclick="openCart()">🛒 Carrito</button>
+    </div>
+  </div>
+</nav>
+
+<!-- About Hero -->
+<section class="about-hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="about-badge">🎓 Proyecto Estudiantil · ISC · 2024-2025</div>
+    <h1>Sobre TESCo Tech Store</h1>
+    <p>Un e-commerce universitario desarrollado con pasión por estudiantes del Tecnológico de Estudios Superiores de Coacalco</p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-secondary btn-lg">🛍️ Visitar la Tienda</a>
+      <a href="products.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5);color:white;">📦 Ver Productos</a>
+    </div>
+  </div>
+</section>
+
+<!-- Info Cards -->
+<section class="info-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Nuestra Historia</div>
+      <h2 class="section-title">¿Qué es <span class="highlight">TESCo Tech Store</span>?</h2>
+      <p style="color:var(--text-muted);max-width:600px;margin:.75rem auto 0;line-height:1.7;">
+        Un proyecto académico de e-commerce con tecnologías web modernas, 
+        simulando un entorno real de ventas en línea de productos tecnológicos.
+      </p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <div class="info-title">Proyecto Académico</div>
+        <p class="info-desc">
+          Desarrollado como proyecto final de la materia de <strong>Desarrollo Web / Comercio Electrónico</strong>
+          en la carrera de Ingeniería en Sistemas Computacionales del TESCo.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">💡</div>
+        <div class="info-title">Objetivos de Aprendizaje</div>
+        <p class="info-desc">
+          Implementar conceptos de <strong>UI/UX, diseño responsivo, HTML5/CSS3/JavaScript</strong>
+          y arquitectura de aplicaciones web en un contexto real de e-commerce.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🚀</div>
+        <div class="info-title">Tecnología Moderna</div>
+        <p class="info-desc">
+          Construido con <strong>HTML5 semántico, CSS3 con variables custom, JavaScript ES6+</strong>
+          y principios de diseño responsive-first sin frameworks externos.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section class="stats-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h2 style="font-size:2rem;font-weight:800;color:white;margin-bottom:.5rem;">Nuestros Números</h2>
+      <p style="color:rgba(255,255,255,0.7);">Lo que logramos en este proyecto</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">30+</div>
+        <div class="stat-label">Productos en Catálogo</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">8</div>
+        <div class="stat-label">Categorías</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Páginas Desarrolladas</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Responsivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technologies -->
+<section class="tech-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Stack Tecnológico</div>
+      <h2 class="section-title">Tecnologías <span class="highlight">Utilizadas</span></h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">🌐</div>
+        <div class="tech-name">HTML5 Semántico</div>
+        <div class="tech-desc">Estructura accesible con elementos semánticos, SEO-friendly y siguiendo estándares W3C</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎨</div>
+        <div class="tech-name">CSS3 Avanzado</div>
+        <div class="tech-desc">Variables CSS, Flexbox, Grid, animaciones, media queries y diseño mobile-first</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">⚡</div>
+        <div class="tech-name">JavaScript ES6+</div>
+        <div class="tech-desc">Vanilla JS con módulos, localStorage, DOM manipulation y programación funcional</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📱</div>
+        <div class="tech-name">Diseño Responsivo</div>
+        <div class="tech-desc">Adaptable a móviles, tablets y escritorio con breakpoints optimizados</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🛒</div>
+        <div class="tech-name">LocalStorage</div>
+        <div class="tech-desc">Persistencia de datos del carrito y wishlist sin necesidad de backend</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🔍</div>
+        <div class="tech-name">SEO Básico</div>
+        <div class="tech-desc">Meta tags, Open Graph, estructura semántica y buenas prácticas de accesibilidad</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">♿</div>
+        <div class="tech-name">Accesibilidad</div>
+        <div class="tech-desc">ARIA labels, roles semánticos, contraste adecuado y navegación por teclado</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">🎭</div>
+        <div class="tech-name">UX / Interactividad</div>
+        <div class="tech-desc">Microinteracciones, transiciones suaves, feedback visual y flujos de usuario intuitivos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Team -->
+<section class="team-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Equipo de Desarrollo</div>
+      <h2 class="section-title">Conoce al <span class="highlight">Equipo</span></h2>
+      <p style="color:var(--text-muted);max-width:500px;margin:.75rem auto 0;">
+        Estudiantes de ISC del TESCo comprometidos con este proyecto
+      </p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Equipo TESCo</div>
+          <div class="team-role">Desarrollador Frontend</div>
+          <div class="team-desc">HTML5, CSS3, JavaScript, Diseño Responsivo</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Equipo TESCo</div>
+          <div class="team-role">UI/UX Designer</div>
+          <div class="team-desc">Prototipado, Wireframes, Sistema de Diseño</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧑‍💻</div>
+        <div class="team-info">
+          <div class="team-name">Equipo TESCo</div>
+          <div class="team-role">Lógica & Datos</div>
+          <div class="team-desc">JavaScript, LocalStorage, Filtros y Búsqueda</div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍🎓</div>
+        <div class="team-info">
+          <div class="team-name">Equipo TESCo</div>
+          <div class="team-role">QA & Documentación</div>
+          <div class="team-desc">Testing, Documentación técnica, SEO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Desarrollo del Proyecto</div>
+      <h2 class="section-title">Línea de <span class="highlight">Tiempo</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 1-2</div>
+          <div class="timeline-title">📋 Planeación y Diseño</div>
+          <div class="timeline-desc">Definición de requerimientos, wireframes en papel, selección de paleta de colores y tipografía</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 3-4</div>
+          <div class="timeline-title">🏗️ Estructura Base</div>
+          <div class="timeline-desc">HTML5 semántico, variables CSS, sistema de diseño (colores, tipografía, espaciado, componentes base)</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 5-6</div>
+          <div class="timeline-title">🎨 Diseño e Interfaz</div>
+          <div class="timeline-desc">Navbar con megamenú, hero section animado, tarjetas de productos, footer completo</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 7-8</div>
+          <div class="timeline-title">⚡ Funcionalidades JS</div>
+          <div class="timeline-desc">Carrito de compras, wishlist, filtros dinámicos, búsqueda en tiempo real, countdown timer</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 9-10</div>
+          <div class="timeline-title">📱 Responsividad</div>
+          <div class="timeline-desc">Adaptación para móviles y tablets, menú hamburgesa, cart drawer, optimización touch</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <div class="timeline-date">Semana 11-12</div>
+          <div class="timeline-title">✅ Pruebas y Entrega</div>
+          <div class="timeline-desc">Testing en diferentes dispositivos, corrección de bugs, documentación y presentación final</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section style="background:white;padding:4rem 0;">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Características</div>
+      <h2 class="section-title">¿Qué incluye <span class="highlight">el proyecto</span>?</h2>
+    </div>
+    <div class="grid grid-3" style="gap:2rem;">
+      <div style="padding:2rem;border:2px solid var(--color-gray-200);border-radius:16px;">
+        <div style="font-size:36px;margin-bottom:1rem;">🛒</div>
+        <h3 style="margin-bottom:.5rem;">Carrito de Compras</h3>
+        <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.8;list-style:disc;padding-left:1.25rem;">
+          <li>Agregar / Eliminar productos</li>
+          <li>Actualizar cantidades</li>
+          <li>Códigos de descuento</li>
+          <li>Cálculo de envío automático</li>
+          <li>Persistencia con localStorage</li>
+        </ul>
+      </div>
+      <div style="padding:2rem;border:2px solid var(--color-gray-200);border-radius:16px;">
+        <div style="font-size:36px;margin-bottom:1rem;">🔍</div>
+        <h3 style="margin-bottom:.5rem;">Búsqueda y Filtros</h3>
+        <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.8;list-style:disc;padding-left:1.25rem;">
+          <li>Búsqueda en tiempo real</li>
+          <li>Filtro por categoría</li>
+          <li>Filtro por precio</li>
+          <li>Filtro por marca</li>
+          <li>Ordenamiento múltiple</li>
+        </ul>
+      </div>
+      <div style="padding:2rem;border:2px solid var(--color-gray-200);border-radius:16px;">
+        <div style="font-size:36px;margin-bottom:1rem;">💳</div>
+        <h3 style="margin-bottom:.5rem;">Proceso de Pago</h3>
+        <ul style="font-size:.9rem;color:var(--text-muted);line-height:1.8;list-style:disc;padding-left:1.25rem;">
+          <li>Formulario multi-paso</li>
+          <li>Validación de datos</li>
+          <li>Múltiples métodos de pago</li>
+          <li>Resumen del pedido</li>
+          <li>Confirmación animada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Final -->
+<section style="background:linear-gradient(135deg,var(--color-primary-dark),var(--color-primary));padding:4rem 0;text-align:center;">
+  <div class="container">
+    <h2 style="font-size:2.5rem;font-weight:800;color:white;margin-bottom:1rem;">¿Listo para explorar?</h2>
+    <p style="color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:2rem;">
+      Descubre todo nuestro catálogo de productos tecnológicos
+    </p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-secondary btn-lg">🏠 Ir al Inicio</a>
+      <a href="products.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5);color:white;">📦 Ver Productos</a>
+    </div>
+  </div>
+</section>
+
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <div class="cart-title">🛒 Mi Carrito <span class="cart-count-badge" id="cart-count-badge">0</span></div>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items-container"></div>
+  <div class="cart-footer">
+    <div class="cart-summary">
+      <div class="cart-summary-row total">
+        <span>Total</span>
+        <span id="cart-total">$0</span>
+      </div>
+    </div>
+    <div class="cart-actions">
+      <button class="btn btn-primary w-full" id="btn-checkout" onclick="window.location.href='checkout.html'">💳 Ir al Pago</button>
+      <button class="btn btn-ghost w-full" onclick="closeCart()">Continuar</button>
+    </div>
+  </div>
+</aside>
+
+<button class="scroll-top" id="scroll-top" title="Volver arriba">↑</button>
+
+<!-- Mobile Floating Dock -->
+<nav class="mobile-floating-dock" id="mobile-floating-dock" aria-label="Navegación móvil flotante">
+  <button type="button" class="dock-item" data-dock="inicio" aria-label="Inicio">
+    <span class="dock-icon">🏠</span>
+    <span class="dock-label">Inicio</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="favoritos" aria-label="Favoritos">
+    <span class="dock-icon">❤️</span>
+    <span class="dock-label">Favoritos</span>
+    <span class="dock-badge wishlist-count" style="display:none">0</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="cuenta" aria-label="Cuenta">
+    <span class="dock-icon">👤</span>
+    <span class="dock-label">Cuenta</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="carrito" aria-label="Carrito">
+    <span class="dock-icon">🛒</span>
+    <span class="dock-label">Carrito</span>
+    <span class="dock-badge cart-count" style="display:none">0</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="menu" aria-label="Menú">
+    <span class="dock-icon">🗂️</span>
+    <span class="dock-label">Menú</span>
+  </button>
+</nav>
+
+<div id="toast-container"></div>
+
+<!-- Footer -->
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div class="footer-bottom" style="border:none;padding:1.5rem 0;">
+      <div class="footer-bottom-inner">
+        <p class="footer-copyright">© 2024-2025 <strong>TESCo Tech Store</strong> · Proyecto Estudiantil ISC · Tecnológico de Estudios Superiores de Coacalco</p>
+        <div class="footer-bottom-links">
+          <a href="../index.html" class="footer-bottom-link">Inicio</a>
+          <a href="products.html" class="footer-bottom-link">Tienda</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
