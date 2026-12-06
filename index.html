@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CircuitTESCo - Marketplace universitario de tecnología, componentes, sensores, kits para Ingeniería y más. Proyecto estudiantil del Tecnológico de Estudios Superiores de Coacalco.">
+  <meta name="keywords" content="tecnología, microcontroladores, sensores, redes, kits ingeniería, CircuitTESCo, TESCo, Coacalco, marketplace universitario">
+  <meta name="author" content="Estudiantes TESCo - Ingeniería en Tecnologías de la Información y Comunicación">
+  <meta property="og:title" content="CircuitTESCo | Marketplace Universitario TESCo">
+  <meta property="og:description" content="Compra y vende componentes, sensores y kits de ingeniería dentro del campus TESCo">
+  <meta property="og:type" content="website">
+
+  <title>CircuitTESCo | Marketplace Universitario TESCo</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/cart.css">
+
+  <style>
+    /* ---- Page specific styles ---- */
+    .promo-banner {
+      background: linear-gradient(135deg, #ff6b35, var(--color-secondary));
+      padding: var(--space-6) 0;
+      text-align: center;
+      color: white;
+    }
+
+    .promo-banner-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .promo-title {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-extrabold);
+    }
+
+    .promo-desc {
+      font-size: var(--font-size-base);
+      opacity: 0.9;
+    }
+
+    .promo-banner .btn {
+      background: white;
+      color: var(--color-secondary);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* Testimonials */
+    .testimonials-section { background: var(--color-gray-50); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-6);
+    }
+
+    .testimonial-card {
+      background: var(--color-white);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-base);
+    }
+
+    .testimonial-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-stars {
+      color: var(--color-warning);
+      font-size: 18px;
+      margin-bottom: var(--space-3);
+    }
+
+    .testimonial-text {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--line-height-relaxed);
+      margin-bottom: var(--space-4);
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .testimonial-name { font-weight: var(--font-weight-semibold); font-size: var(--font-size-sm); }
+    .testimonial-role { font-size: var(--font-size-xs); color: var(--text-muted); }
+
+    @media (min-width: 769px) {
+      #categories-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      #categories-grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .promo-banner-content { flex-direction: column; gap: var(--space-3); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============ ANNOUNCEMENT BAR ============ -->
+<div class="announcement-bar" id="announcement-bar">
+  <div class="container">
+    <div class="marquee-text">
+      <span>🎓 Proyecto Estudiantil - TESCo 2026-2027</span>
+      <span>🤝 Entrega SIN COSTO en campus TESCo</span>
+      <span>🔌 Repuestos y kits entre clases</span>
+      <span>📧 Exclusivo comunidad @tesco.edomex.gob.mx</span>
+    </div>
+  </div>
+  <button class="announcement-close" title="Cerrar">✕</button>
+</div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="main-navbar">
+  <div class="container navbar-inner">
+
+    <!-- Brand -->
+    <a href="index.html" class="navbar-brand">
+      <div class="brand-logo">C</div>
+      <div class="brand-text">
+        <span class="brand-name">CircuitTESCo</span>
+        <span class="brand-tagline">Marketplace Universitario</span>
+      </div>
+    </a>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <div class="search-bar-inner">
+        <select class="search-select" aria-label="Categoría">
+          <option value="">Todas</option>
+          <option value="microcontroladores">Microcontroladores y Placas</option>
+          <option value="sensores">Sensores y Actuadores</option>
+          <option value="redes">Redes y Conectividad</option>
+          <option value="electronica">Electrónica Digital</option>
+          <option value="herramientas">Herramientas y Medición</option>
+          <option value="kits">Kits Armados por Materia</option>
+        </select>
+        <input type="search" class="search-input" placeholder="Busca sensores, placas, conectividad..." aria-label="Buscar productos">
+        <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Cerrar búsqueda">✕</button>
+        <button type="button" class="search-btn" aria-label="Buscar">
+          🔍 <span class="hidden-mobile">Buscar</span>
+        </button>
+      </div>
+      <div class="search-suggestions" id="search-suggestions"></div>
+    </div>
+
+    <!-- Actions (PC) -->
+    <nav class="navbar-actions" aria-label="Acciones">
+      <button type="button" class="nav-action" onclick="openSellModal()" aria-label="Vender producto">
+        <span class="nav-action-icon">📣</span>
+        <span>Vender</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openUserMenu()" aria-label="Mi cuenta">
+        <span class="nav-action-icon">👤</span>
+        <span>Cuenta</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openMessagesDrawer()" aria-label="Mensajes">
+        <span class="nav-action-icon">📨</span>
+        <span>Mensajes</span>
+        <span class="nav-action-badge messages-count" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU (desplegado desde el botón Menú del dock flotante) ============ -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <div class="mobile-menu-header">
+    <div class="flex items-center gap-3">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:16px;">C</div>
+      <span style="font-weight:800;font-size:1.1rem;">CircuitTESCo</span>
+    </div>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="mobile-nav">
+    <a href="index.html" class="mobile-nav-link">🏠 Inicio</a>
+    <a href="pages/products.html?cat=microcontroladores" class="mobile-nav-link">🔌 Microcontroladores y Placas</a>
+    <a href="pages/products.html?cat=sensores" class="mobile-nav-link">📡 Sensores y Actuadores</a>
+    <a href="pages/products.html?cat=redes" class="mobile-nav-link">🌐 Redes y Conectividad</a>
+    <a href="pages/products.html?cat=electronica" class="mobile-nav-link">⚡ Electrónica Digital</a>
+    <a href="pages/products.html?cat=herramientas" class="mobile-nav-link">🛠️ Herramientas y Medición</a>
+    <a href="pages/products.html?cat=kits" class="mobile-nav-link">📦 Kits Armados por Materia</a>
+    <a href="pages/products.html?filter=deals" class="mobile-nav-link" style="color:var(--color-secondary)">🔥 Ofertas en Campus</a>
+    <a href="pages/about.html" class="mobile-nav-link">🎓 Sobre el Proyecto</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <div class="mobile-user-info" style="cursor:pointer">
+      <div class="mobile-avatar">👤</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem;">Mi Cuenta</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Inicia sesión para más beneficios</div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button type="button" class="btn btn-outline w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openMessagesDrawer();">📨 Mensajes</button>
+      <button type="button" class="btn btn-primary w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openSellModal();">📣 Vender</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO SECTION ============ -->
+<section class="hero" id="hero-section"
+  style="background: linear-gradient(135deg, #0d1f3c 0%, #1a3a6b 55%, #125c78 100%);">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          🎓 Marketplace TESCo
+        </div>
+        <h1 class="hero-title">
+          Kit Sistemas IoT ESP32<br>
+          <span class="accent">De alumno a alumno en TESCo</span>
+        </h1>
+        <p class="hero-subtitle">
+          ESP32 DevKit V1 · 8 Sensores · Protoboard · Entrega sin costo en campus
+        </p>
+        <p class="hero-price-display" style="color:rgba(255,255,255,0.8);font-size:1.1rem;margin-bottom:1rem;">
+          Desde <strong style="color:white;font-size:1.5rem;">$490</strong> MXN
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-secondary btn-lg hero-cta-btn" data-product-id="22"
+            onclick="contactSeller(22)">
+            💬 Enviar Mensaje
+          </button>
+          <button type="button" class="btn btn-outline btn-lg"
+            style="border-color:rgba(255,255,255,0.5);color:white;"
+            onclick="openSellModal()">
+            📣 Publicar Artículo
+          </button>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value">24+</div>
+            <div class="hero-stat-label">Publicaciones</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">🎓</div>
+            <div class="hero-stat-label">Correo TESCo</div>
+          </div>
+          <div>
+            <div class="hero-stat-value">$0</div>
+            <div class="hero-stat-label">Entrega Campus</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-featured-product">
+          <div class="hero-product-glow"></div>
+          <div class="hero-product-img hero-product-emoji" style="font-size:200px;line-height:1;text-align:center;">
+            📦
+          </div>
+          <!-- Float Cards -->
+          <div class="hero-float-card hero-float-card-1">
+            <div class="hero-float-icon" style="background:rgba(255,255,255,0.2);">🎓</div>
+            <div class="hero-float-text">
+              <div class="hero-float-value">Verificado</div>
+              <div class="hero-float-label">@tesco.edomex.gob.mx</div>
+            </div>
+          </div>
+          <div class="hero-float-card hero-float-card-2">
+            <div class="hero-float-icon" style="background:rgba(46,213,115,0.3);">🤝</div>
+            <div class="hero-float-text">
+              <div class="hero-float-value">Trato Directo</div>
+              <div class="hero-float-label">Entrega en Campus</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slider Dots -->
+    <div class="hero-dots">
+      <button class="hero-dot active" aria-label="Slide 1"></button>
+      <button class="hero-dot" aria-label="Slide 2"></button>
+      <button class="hero-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CATEGORIES ============ -->
+<section class="section categories-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Explora el Marketplace</div>
+        <h2 class="section-title">Categorías <span class="highlight">CircuitTESCo</span></h2>
+      </div>
+      <a href="pages/products.html" class="view-all-link">Ver catálogo completo →</a>
+    </div>
+    <div class="categories-grid" id="categories-grid">
+      <a href="pages/products.html?cat=microcontroladores" class="category-card">
+        <div class="category-icon-wrapper">🔌</div>
+        <div class="category-name">Microcontroladores y Placas</div>
+        <div class="category-count">ESP32, Arduino, Pico</div>
+      </a>
+      <a href="pages/products.html?cat=sensores" class="category-card">
+        <div class="category-icon-wrapper">📡</div>
+        <div class="category-name">Sensores y Actuadores</div>
+        <div class="category-count">Servos, HC-SR04, Relés</div>
+      </a>
+      <a href="pages/products.html?cat=redes" class="category-card">
+        <div class="category-icon-wrapper">🌐</div>
+        <div class="category-name">Redes y Conectividad</div>
+        <div class="category-count">Cat6, RJ45, Switch</div>
+      </a>
+      <a href="pages/products.html?cat=electronica" class="category-card">
+        <div class="category-icon-wrapper">⚡</div>
+        <div class="category-name">Electrónica Digital</div>
+        <div class="category-count">Protoboards, 74LS, LCD</div>
+      </a>
+      <a href="pages/products.html?cat=herramientas" class="category-card">
+        <div class="category-icon-wrapper">🛠️</div>
+        <div class="category-name">Herramientas y Medición</div>
+        <div class="category-count">Multímetros, Cautín</div>
+      </a>
+      <a href="pages/products.html?cat=kits" class="category-card">
+        <div class="category-icon-wrapper">📦</div>
+        <div class="category-name">Kits por Materia</div>
+        <div class="category-count">IoT, Redes, Digital</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURED PRODUCTS ============ -->
+<section class="section" style="background:var(--color-gray-50);">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Publicaciones en Campus</div>
+        <h2 class="section-title">Productos <span class="highlight">Disponibles</span></h2>
+        <p class="section-desc">Componentes nuevos y seminuevos publicados por alumnos y personal del TESCo</p>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="openSellModal()">📣 Vender Artículo</button>
+        <a href="pages/products.html" class="view-all-link">Ver todos →</a>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="featured">⭐ Destacados</button>
+      <button class="tab-btn" data-tab="bestsellers">🔥 Más Buscados</button>
+      <button class="tab-btn" data-tab="new">✨ Recién Publicados</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="featured-products-grid" class="grid grid-4 products-tab-content" data-tab-content="featured"></div>
+    <div id="bestsellers-grid" class="grid grid-4 products-tab-content" data-tab-content="bestsellers" style="display:none"></div>
+    <div id="new-products-grid" class="grid grid-4 products-tab-content" data-tab-content="new" style="display:none"></div>
+  </div>
+</section>
+
+<!-- ============ PROMO BANNER ============ -->
+<div class="promo-banner">
+  <div class="container">
+    <div class="promo-banner-content">
+      <div>
+        <div class="promo-title">📣 ¿Te sobró material de laboratorio?</div>
+        <div class="promo-desc">Publícalo gratis en CircuitTESCo y recupéralo vendiéndolo a compañeros de semestres abajo</div>
+      </div>
+      <button type="button" class="btn btn-lg" onclick="openSellModal()">
+        Publicar Ahora →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BRANDS ============ -->
+<section class="section brands-section">
+  <div class="container">
+    <div class="section-header" style="justify-content:center;text-align:center;flex-direction:column;">
+      <div class="section-label">Marcas de Laboratorio</div>
+      <h2 class="section-title">Componentes que <span class="highlight">Usamos en TESCo</span></h2>
+    </div>
+    <div class="brands-track">
+      <div class="brand-logo-item">Arduino</div>
+      <div class="brand-logo-item">Espressif</div>
+      <div class="brand-logo-item">Raspberry Pi</div>
+      <div class="brand-logo-item">Texas Instruments</div>
+      <div class="brand-logo-item">STMicroelectronics</div>
+      <div class="brand-logo-item">Steren</div>
+      <div class="brand-logo-item">Uni-T</div>
+      <div class="brand-logo-item">Weller</div>
+      <div class="brand-logo-item">Google</div>
+      <div class="brand-logo-item">Microsoft</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section testimonials-section">
+  <div class="container">
+    <div class="section-header" style="justify-content:center;text-align:center;flex-direction:column;margin-bottom:var(--space-10)">
+      <div class="section-label">Comunidad Universitaria</div>
+      <h2 class="section-title">Experiencias en <span class="highlight">CircuitTESCo</span></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Excelente trato, conseguí el Arduino antes de entrar al laboratorio y en perfectas condiciones.
+          Aunque igual sufrí con mi práctica, CircuitTESCo me salvó del apuro. ¡Totalmente recomendado!"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👩</div>
+          <div>
+            <div class="testimonial-name">Laura García</div>
+            <div class="testimonial-role">Estudiante ING Sist · TESCo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "El precio del cable UTP Cat6 fue mejor que en cualquier tienda de electrónica.
+          Acordamos la entrega por mensajes frente a CISCO y sin pagar envío."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">👨</div>
+          <div>
+            <div class="testimonial-name">Carlos Mendoza</div>
+            <div class="testimonial-role">Estudiante IIC · TESCo</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Vendí mis servomotores SG90 y MG996R cuando terminé la materia de robótica.
+          Publicar tomó un minuto con la plantilla y me contactaron el mismo día."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">🧑</div>
+          <div>
+            <div class="testimonial-name">Miguel Torres</div>
+            <div class="testimonial-role">Egresado ISC · TESCo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <!-- CTA Newsletter -->
+    <div class="footer-cta">
+      <div class="footer-cta-text">
+        <h3>📬 Únete a CircuitTESCo Avisos</h3>
+        <p>Recibe alertas de nuevos kits, sensores y publicaciones en el campus.</p>
+      </div>
+      <form class="newsletter-form" id="footer-newsletter">
+        <input type="email" class="newsletter-input" placeholder="tu@tesco.edomex.gob.mx" required>
+        <button type="submit" class="newsletter-btn">Suscribirse 🚀</button>
+      </form>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div class="footer-brand">
+        <div class="brand-logo-footer">C</div>
+        <div class="footer-brand-name">CircuitTESCo</div>
+        <div class="footer-brand-sub">Marketplace Estudiantil 2026-2027</div>
+        <p class="footer-brand-desc">
+          Plataforma de compra y venta entre estudiantes y personal del Tecnológico de Estudios
+          Superiores de Coacalco (ITIC / ISC). Componentes electrónicos, redes y kits por materia.
+        </p>
+        <div class="footer-university-badge">
+          🎓 TESCo · ITIC / ISC · 2026-2027
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link facebook" title="Facebook">📘</a>
+          <a href="#" class="social-link instagram" title="Instagram">📷</a>
+          <a href="#" class="social-link twitter" title="Twitter">🐦</a>
+          <a href="#" class="social-link youtube" title="YouTube">▶️</a>
+          <a href="https://wa.me/5215570668167" class="social-link whatsapp" title="WhatsApp">💬</a>
+        </div>
+      </div>
+
+      <!-- Categorías -->
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <div class="footer-links">
+          <a href="pages/products.html?cat=microcontroladores" class="footer-link">🔌 Microcontroladores</a>
+          <a href="pages/products.html?cat=sensores" class="footer-link">📡 Sensores y Actuadores</a>
+          <a href="pages/products.html?cat=redes" class="footer-link">🌐 Redes y Conectividad</a>
+          <a href="pages/products.html?cat=electronica" class="footer-link">⚡ Electrónica Digital</a>
+          <a href="pages/products.html?cat=herramientas" class="footer-link">🛠️ Herramientas</a>
+          <a href="pages/products.html?cat=kits" class="footer-link">📦 Kits Armados</a>
+          <a href="pages/products.html?filter=deals" class="footer-link">🔥 Ofertas en Campus</a>
+        </div>
+      </div>
+
+      <!-- Comunidad -->
+      <div class="footer-col">
+        <h4>Comunidad</h4>
+        <div class="footer-links">
+          <a href="#" class="footer-link" onclick="event.preventDefault(); openSellModal();">📣 Vender Artículo</a>
+          <a href="#" class="footer-link" onclick="event.preventDefault(); openMessagesDrawer();">📨 Mis Mensajes</a>
+          <a href="#" class="footer-link" onclick="event.preventDefault(); openUserMenu();">👤 Cuenta Institucional</a>
+          <a href="pages/products.html" class="footer-link">🔍 Explorar Catálogo</a>
+          <a href="pages/about.html" class="footer-link">🎓 Sobre el Proyecto</a>
+        </div>
+      </div>
+
+      <!-- Contacto -->
+      <div class="footer-col">
+        <h4>Contacto Campus</h4>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📍</span>
+          <div class="footer-contact-text">
+            Av. 16 de Septiembre 54, Coacalco de Berriozábal, Estado de México
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📞</span>
+          <div class="footer-contact-text">
+            <a href="tel:+525570668167">+52 (55) 7066-8167</a>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">📧</span>
+          <div class="footer-contact-text">
+            <a href="mailto:circuittesco@tesco.edomex.gob.mx">circuittesco@tesco.edomex.gob.mx</a>
+          </div>
+        </div>
+        <div class="footer-contact-item">
+          <span class="footer-contact-icon">⏰</span>
+          <div class="footer-contact-text">
+            Entregas en Campus:<br>Lun-Vie 8:00-19:00 | Sáb 9:00-14:00
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Bottom -->
+  <div class="footer-bottom">
+    <div class="container">
+      <div class="footer-bottom-inner">
+        <p class="footer-copyright">
+          © 2026-2027 <strong>CircuitTESCo</strong> · Proyecto estudiantil de
+          <strong>Ingeniería en Tecnologías de la Información y Comunicación</strong> ·
+          Tecnológico de Estudios Superiores de Coacalco
+        </p>
+        <div class="footer-bottom-links">
+          <a href="#" class="footer-bottom-link">Privacidad</a>
+          <a href="#" class="footer-bottom-link">Reglas del Campus</a>
+          <a href="pages/about.html" class="footer-bottom-link">Créditos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MESSAGES DRAWER (Ventana flotante de chats) ============ -->
+<div class="cart-overlay" id="messages-overlay"></div>
+<aside class="cart-drawer messages-drawer" id="messages-drawer" aria-label="Mensajes del Marketplace"></aside>
+
+<!-- ============ QUICK VIEW MODAL ============ -->
+<div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="qv-modal-title">Detalles de la Publicación</h2>
+      <button class="modal-close" onclick="closeModal('quick-view-modal')" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="quick-view-content">
+        <div class="qv-image-wrap">
+          <span class="qv-image" style="font-size:80px;">🔌</span>
+        </div>
+        <div class="qv-info">
+          <div class="qv-brand">Marca · Nuevo</div>
+          <h3 class="qv-name">Producto</h3>
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;">
+            <span class="qv-rating-text" style="font-size:.85rem;color:var(--text-muted);">👤 Vendedor · 📍 Campus TESCo</span>
+          </div>
+          <div class="qv-price-row">
+            <span class="qv-price">$0</span>
+            <span class="qv-original"></span>
+            <span class="qv-discount"></span>
+          </div>
+          <div class="qv-features"></div>
+          <div class="qv-actions">
+            <button class="btn btn-primary qv-add-cart">💬 Enviar Mensaje al Vendedor</button>
+            <button class="btn btn-outline qv-wishlist">🤍 Guardar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCROLL TO TOP ============ -->
+<button class="scroll-top" id="scroll-top" aria-label="Volver arriba" title="Volver al inicio">
+  ↑
+</button>
+
+<!-- ============ MOBILE FLOATING DOCK ============ -->
+<nav class="mobile-floating-dock" id="mobile-floating-dock" aria-label="Navegación móvil flotante">
+  <button type="button" class="dock-item" data-dock="inicio" aria-label="Inicio">
+    <span class="dock-icon">🏠</span>
+    <span class="dock-label">Inicio</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="vender" aria-label="Vender">
+    <span class="dock-icon">📣</span>
+    <span class="dock-label">Vender</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="cuenta" aria-label="Cuenta">
+    <span class="dock-icon">👤</span>
+    <span class="dock-label">Cuenta</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="mensajes" aria-label="Mensajes">
+    <span class="dock-icon">📨</span>
+    <span class="dock-label">Mensajes</span>
+    <span class="dock-badge messages-count" style="display:none">0</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="menu" aria-label="Menú">
+    <span class="dock-icon">🗂️</span>
+    <span class="dock-label">Menú</span>
+  </button>
+</nav>
+
+<!-- ============ TOAST CONTAINER ============ -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.dataset.tab;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.products-tab-content').forEach(content => {
+        content.style.display = content.dataset.tabContent === tab ? 'grid' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

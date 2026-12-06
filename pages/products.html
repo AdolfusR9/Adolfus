@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo Marketplace | CircuitTESCo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/cart.css">
+  <link rel="stylesheet" href="../css/products.css">
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announcement-bar">
+  <div class="container">
+    <div class="marquee-text">
+      <span>🎓 CircuitTESCo · Marketplace TESCo 2026-2027</span>
+      <span>🤝 Entrega sin costo dentro del campus</span>
+      <span>📧 Exclusivo @tesco.edomex.gob.mx</span>
+    </div>
+  </div>
+  <button class="announcement-close">✕</button>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-logo">C</div>
+      <div class="brand-text">
+        <span class="brand-name">CircuitTESCo</span>
+        <span class="brand-tagline">Marketplace Universitario</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <div class="search-bar-inner">
+        <select class="search-select" aria-label="Categoría">
+          <option value="">Todas</option>
+          <option value="microcontroladores">Microcontroladores y Placas</option>
+          <option value="sensores">Sensores y Actuadores</option>
+          <option value="redes">Redes y Conectividad</option>
+          <option value="electronica">Electrónica Digital</option>
+          <option value="herramientas">Herramientas y Medición</option>
+          <option value="kits">Kits Armados por Materia</option>
+        </select>
+        <input type="search" class="search-input" placeholder="Busca sensores, placas, conectividad..." aria-label="Buscar productos">
+        <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Cerrar búsqueda">✕</button>
+        <button type="button" class="search-btn" aria-label="Buscar">
+          🔍 <span class="hidden-mobile">Buscar</span>
+        </button>
+      </div>
+      <div class="search-suggestions"></div>
+    </div>
+    <nav class="navbar-actions" aria-label="Acciones">
+      <button type="button" class="nav-action" onclick="openSellModal()" aria-label="Vender producto">
+        <span class="nav-action-icon">📣</span>
+        <span>Vender</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openUserMenu()" aria-label="Mi cuenta">
+        <span class="nav-action-icon">👤</span>
+        <span>Cuenta</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openMessagesDrawer()" aria-label="Mensajes">
+        <span class="nav-action-icon">📨</span>
+        <span>Mensajes</span>
+        <span class="nav-action-badge messages-count" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu (desplegado desde el botón Menú del dock flotante) -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <div class="mobile-menu-header">
+    <div class="flex items-center gap-3">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:16px;">C</div>
+      <span style="font-weight:800;font-size:1.1rem;">CircuitTESCo</span>
+    </div>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-link">🏠 Inicio</a>
+    <a href="products.html?cat=microcontroladores" class="mobile-nav-link">🔌 Microcontroladores y Placas</a>
+    <a href="products.html?cat=sensores" class="mobile-nav-link">📡 Sensores y Actuadores</a>
+    <a href="products.html?cat=redes" class="mobile-nav-link">🌐 Redes y Conectividad</a>
+    <a href="products.html?cat=electronica" class="mobile-nav-link">⚡ Electrónica Digital</a>
+    <a href="products.html?cat=herramientas" class="mobile-nav-link">🛠️ Herramientas y Medición</a>
+    <a href="products.html?cat=kits" class="mobile-nav-link">📦 Kits Armados por Materia</a>
+    <a href="products.html?filter=deals" class="mobile-nav-link" style="color:var(--color-secondary)">🔥 Ofertas en Campus</a>
+    <a href="about.html" class="mobile-nav-link">🎓 Sobre el Proyecto</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <div class="mobile-user-info" style="cursor:pointer">
+      <div class="mobile-avatar">👤</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem;">Mi Cuenta</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Inicia sesión para más beneficios</div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button type="button" class="btn btn-outline w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openMessagesDrawer();">📨 Mensajes</button>
+      <button type="button" class="btn btn-primary w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openSellModal();">📣 Vender</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Page Header -->
+<div style="background:linear-gradient(135deg,var(--color-primary-dark),var(--color-primary));padding:2rem 0;color:white;">
+  <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+    <div>
+      <div class="breadcrumb" style="color:rgba(255,255,255,0.7);margin-bottom:.75rem;">
+        <a href="../index.html" style="color:rgba(255,255,255,0.7)">Inicio</a>
+        <span class="breadcrumb-sep">›</span>
+        <span class="breadcrumb-current" style="color:white;" id="breadcrumb-category">Todos los Artículos</span>
+      </div>
+      <h1 id="page-title" style="font-size:2rem;font-weight:800;color:white;">Catálogo CircuitTESCo</h1>
+      <p id="page-subtitle" style="color:rgba(255,255,255,0.75);margin-top:.5rem;">
+        Componentes, sensores, herramientas y kits publicados por la comunidad TESCo
+      </p>
+    </div>
+    <button type="button" class="btn btn-secondary" onclick="openSellModal()">📣 Publicar Artículo</button>
+  </div>
+</div>
+
+<!-- Main Content -->
+<main class="section" style="background:var(--color-gray-50);">
+  <div class="container">
+    <div class="products-page">
+
+      <!-- ===== SIDEBAR FILTERS ===== -->
+      <aside class="filters-sidebar" id="filters-sidebar">
+        <div class="filters-header">
+          <h3>🔽 Filtros</h3>
+          <button class="filters-clear" onclick="clearAllFilters()">Limpiar todo</button>
+        </div>
+
+        <!-- Categorías -->
+        <div class="filter-group open">
+          <div class="filter-group-header" onclick="toggleFilterGroup(this)">
+            <span class="filter-group-title">Categoría</span>
+            <span class="filter-toggle-icon">▼</span>
+          </div>
+          <div class="filter-group-body" id="category-filters"></div>
+        </div>
+
+        <!-- Condición -->
+        <div class="filter-group open">
+          <div class="filter-group-header" onclick="toggleFilterGroup(this)">
+            <span class="filter-group-title">Condición</span>
+            <span class="filter-toggle-icon">▼</span>
+          </div>
+          <div class="filter-group-body">
+            <div class="filter-option" onclick="toggleCondition('Nuevo', this)" data-condition="Nuevo">
+              <div class="filter-checkbox"></div>
+              <span class="filter-option-name">✨ Nuevo</span>
+            </div>
+            <div class="filter-option" onclick="toggleCondition('Seminuevo', this)" data-condition="Seminuevo">
+              <div class="filter-checkbox"></div>
+              <span class="filter-option-name">♻️ Seminuevo</span>
+            </div>
+            <div class="filter-option" onclick="toggleCondition('Usado - Buen estado', this)" data-condition="Usado - Buen estado">
+              <div class="filter-checkbox"></div>
+              <span class="filter-option-name">👍 Usado - Buen estado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Precio -->
+        <div class="filter-group open">
+          <div class="filter-group-header" onclick="toggleFilterGroup(this)">
+            <span class="filter-group-title">Precio (MXN)</span>
+            <span class="filter-toggle-icon">▼</span>
+          </div>
+          <div class="filter-group-body">
+            <div class="price-range-wrap">
+              <div class="price-inputs">
+                <div class="price-input-wrap">
+                  <div class="price-input-label">Mínimo</div>
+                  <input type="number" class="price-input" id="price-min" value="0" min="0">
+                </div>
+                <span class="price-sep">—</span>
+                <div class="price-input-wrap">
+                  <div class="price-input-label">Máximo</div>
+                  <input type="number" class="price-input" id="price-max" value="2000" min="0">
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm w-full" onclick="applyPriceFilter()" style="margin-top:.75rem;">
+                Aplicar precio
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Marca -->
+        <div class="filter-group open">
+          <div class="filter-group-header" onclick="toggleFilterGroup(this)">
+            <span class="filter-group-title">Marca</span>
+            <span class="filter-toggle-icon">▼</span>
+          </div>
+          <div class="filter-group-body" id="brand-filters"></div>
+        </div>
+      </aside>
+
+      <!-- ===== PRODUCTS MAIN ===== -->
+      <div class="products-main">
+        <div class="products-toolbar">
+          <div class="products-toolbar-left">
+            <button class="mobile-filter-btn" onclick="toggleMobileFilters()">
+              🔽 Filtros
+            </button>
+            <span class="products-results">
+              Mostrando <strong id="results-count">0</strong> publicaciones
+            </span>
+          </div>
+          <div class="products-toolbar-right">
+            <select class="sort-select" id="sort-select" onchange="applySorting()">
+              <option value="relevant">Más recientes</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="discount">Mayor ahorro</option>
+            </select>
+            <div class="view-toggle">
+              <button class="view-btn active" id="grid-btn" onclick="setView('grid')" title="Vista cuadrícula">⊞</button>
+              <button class="view-btn" id="list-btn" onclick="setView('list')" title="Vista lista">≡</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-filters" id="active-filters"></div>
+        <div class="products-grid grid-view" id="products-grid"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Messages Drawer -->
+<div class="cart-overlay" id="messages-overlay"></div>
+<aside class="cart-drawer messages-drawer" id="messages-drawer" aria-label="Mensajes del Marketplace"></aside>
+
+<!-- Quick View Modal -->
+<div class="modal-backdrop" id="quick-view-modal" role="dialog" aria-modal="true" aria-labelledby="qv-modal-title">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="qv-modal-title">Detalles de la Publicación</h2>
+      <button class="modal-close" onclick="closeModal('quick-view-modal')" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="quick-view-content">
+        <div class="qv-image-wrap">
+          <span class="qv-image" style="font-size:80px;">🔌</span>
+        </div>
+        <div class="qv-info">
+          <div class="qv-brand">Marca · Nuevo</div>
+          <h3 class="qv-name">Producto</h3>
+          <div style="display:flex;align-items:center;gap:.5rem;margin-bottom:1rem;">
+            <span class="qv-rating-text" style="font-size:.85rem;color:var(--text-muted);">👤 Vendedor · 📍 Campus TESCo</span>
+          </div>
+          <div class="qv-price-row">
+            <span class="qv-price">$0</span>
+            <span class="qv-original"></span>
+            <span class="qv-discount"></span>
+          </div>
+          <div class="qv-features"></div>
+          <div class="qv-actions">
+            <button class="btn btn-primary qv-add-cart">💬 Enviar Mensaje al Vendedor</button>
+            <button class="btn btn-outline qv-wishlist">🤍 Guardar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button class="scroll-top" id="scroll-top" title="Volver arriba">↑</button>
+
+<!-- Mobile Floating Dock -->
+<nav class="mobile-floating-dock" id="mobile-floating-dock" aria-label="Navegación móvil flotante">
+  <button type="button" class="dock-item" data-dock="inicio" aria-label="Inicio">
+    <span class="dock-icon">🏠</span>
+    <span class="dock-label">Inicio</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="vender" aria-label="Vender">
+    <span class="dock-icon">📣</span>
+    <span class="dock-label">Vender</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="cuenta" aria-label="Cuenta">
+    <span class="dock-icon">👤</span>
+    <span class="dock-label">Cuenta</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="mensajes" aria-label="Mensajes">
+    <span class="dock-icon">📨</span>
+    <span class="dock-label">Mensajes</span>
+    <span class="dock-badge messages-count" style="display:none">0</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="menu" aria-label="Menú">
+    <span class="dock-icon">🗂️</span>
+    <span class="dock-label">Menú</span>
+  </button>
+</nav>
+
+<div id="toast-container"></div>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div class="footer-bottom" style="border:none;padding-top:0;">
+      <div class="container">
+        <div class="footer-bottom-inner">
+          <p class="footer-copyright">© 2026-2027 <strong>CircuitTESCo</strong> · Proyecto Estudiantil ITIC / ISC · TESCo</p>
+          <div class="footer-bottom-links">
+            <a href="../index.html" class="footer-bottom-link">Inicio</a>
+            <a href="about.html" class="footer-bottom-link">Proyecto</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+const PageState = {
+  currentCategory: 'all',
+  currentBrands: [],
+  currentConditions: [],
+  currentMinPrice: 0,
+  currentMaxPrice: Infinity,
+  currentFilters: {},
+  currentSort: 'relevant',
+  currentView: 'grid',
+  currentPage: 1,
+  itemsPerPage: 12,
+  searchQuery: '',
+  filteredProducts: [],
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const catParam = params.get('cat');
+  const filterParam = params.get('filter');
+  const queryParam = params.get('q');
+
+  if (catParam) PageState.currentCategory = catParam;
+  if (queryParam) {
+    PageState.searchQuery = queryParam.trim();
+    const searchInput = document.querySelector('.search-input');
+    if (searchInput) searchInput.value = PageState.searchQuery;
+  }
+
+  if (filterParam === 'deals') PageState.currentFilters.hasDiscount = true;
+  else if (filterParam === 'new') PageState.currentFilters.isNew = true;
+  else if (filterParam === 'featured') PageState.currentFilters.isFeatured = true;
+
+  renderCategoryFilters();
+  renderBrandFilters();
+  updatePageHeader();
+  renderProducts();
+  updateActiveFilters();
+});
+
+function renderCategoryFilters() {
+  const container = document.getElementById('category-filters');
+  if (!container) return;
+
+  const allChecked = PageState.currentCategory === 'all' ? 'checked' : '';
+  let html = `
+    <div class="filter-option ${allChecked}" data-filter="category" data-value="all" onclick="setCategory('all', this)">
+      <div class="filter-checkbox"></div>
+      <span class="filter-option-name">Todas las categorías</span>
+      <span class="filter-option-count">${STORE_DATA.products.length}</span>
+    </div>
+  `;
+
+  html += STORE_DATA.categories.map(cat => {
+    const count = STORE_DATA.products.filter(p => p.category === cat.id).length;
+    const checked = PageState.currentCategory === cat.id ? 'checked' : '';
+    return `
+      <div class="filter-option ${checked}" data-filter="category" data-value="${cat.id}" onclick="setCategory('${cat.id}', this)">
+        <div class="filter-checkbox"></div>
+        <span class="filter-option-name">${cat.icon} ${cat.name}</span>
+        <span class="filter-option-count">${count}</span>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = html;
+}
+
+function updatePageHeader() {
+  const catNames = {
+    all: 'Todos los Artículos',
+    microcontroladores: '🔌 Microcontroladores y Placas',
+    sensores: '📡 Sensores y Actuadores',
+    redes: '🌐 Redes y Conectividad',
+    electronica: '⚡ Electrónica Digital',
+    herramientas: '🛠️ Herramientas y Medición',
+    kits: '📦 Kits Armados por Materia',
+  };
+
+  let title = catNames[PageState.currentCategory] || 'Catálogo CircuitTESCo';
+  if (PageState.searchQuery) {
+    title = `Resultados para "${PageState.searchQuery}"`;
+  }
+  document.getElementById('page-title').textContent = title;
+  document.getElementById('breadcrumb-category').textContent = title;
+  document.title = `${title} | CircuitTESCo`;
+}
+
+function renderBrandFilters() {
+  const brands = [...new Set(STORE_DATA.products.map(p => p.brand))].sort();
+  const container = document.getElementById('brand-filters');
+  if (!container) return;
+
+  container.innerHTML = brands.map(brand => `
+    <div class="filter-option" onclick="toggleBrand('${brand}', this)" data-brand="${brand}">
+      <div class="filter-checkbox"></div>
+      <span class="filter-option-name">${brand}</span>
+      <span class="filter-option-count">${STORE_DATA.products.filter(p => p.brand === brand).length}</span>
+    </div>
+  `).join('');
+}
+
+function getFilteredProducts() {
+  let products = [...STORE_DATA.products];
+
+  if (PageState.searchQuery) {
+    const q = PageState.searchQuery.toLowerCase();
+    products = products.filter(p =>
+      p.name.toLowerCase().includes(q) ||
+      p.brand.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.description && p.description.toLowerCase().includes(q))
+    );
+  }
+
+  if (PageState.currentCategory !== 'all') {
+    products = products.filter(p => p.category === PageState.currentCategory);
+  }
+
+  if (PageState.currentBrands.length > 0) {
+    products = products.filter(p => PageState.currentBrands.includes(p.brand));
+  }
+
+  if (PageState.currentConditions.length > 0) {
+    products = products.filter(p => PageState.currentConditions.includes(p.condition || 'Nuevo'));
+  }
+
+  products = products.filter(p =>
+    p.price >= PageState.currentMinPrice &&
+    p.price <= PageState.currentMaxPrice
+  );
+
+  if (PageState.currentFilters.hasDiscount) products = products.filter(p => p.discount > 0);
+  if (PageState.currentFilters.isNew) products = products.filter(p => p.isNew || p.isUserListing);
+  if (PageState.currentFilters.isFeatured) products = products.filter(p => p.isFeatured || p.isUserListing);
+
+  switch (PageState.currentSort) {
+    case 'price-asc': products.sort((a, b) => a.price - b.price); break;
+    case 'price-desc': products.sort((a, b) => b.price - a.price); break;
+    case 'discount': products.sort((a, b) => (b.discount || 0) - (a.discount || 0)); break;
+    default: break;
+  }
+
+  return products;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('products-grid');
+  if (!grid) return;
+
+  renderCategoryFilters();
+  renderBrandFilters();
+
+  const all = getFilteredProducts();
+  PageState.filteredProducts = all;
+
+  const start = (PageState.currentPage - 1) * PageState.itemsPerPage;
+  const paginated = all.slice(start, start + PageState.itemsPerPage);
+
+  document.getElementById('results-count').textContent = all.length;
+
+  if (paginated.length === 0) {
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:5rem 1rem;color:var(--text-muted);">
+        <div style="font-size:72px;margin-bottom:1rem;">🔍</div>
+        <h3 style="font-size:1.4rem;margin-bottom:.5rem;color:var(--text-primary)">Sin publicaciones coincidentes</h3>
+        <p>Prueba ajustando tus filtros o publica el artículo si lo estás buscando vender.</p>
+        <button class="btn btn-primary" onclick="clearAllFilters()" style="margin-top:1.25rem;">
+          Limpiar Filtros
+        </button>
+      </div>
+    `;
+  } else {
+    grid.innerHTML = paginated.map(p => createProductCard(p)).join('');
+  }
+
+  renderPagination(all.length);
+}
+
+window.renderProducts = renderProducts;
+
+function renderPagination(total) {
+  const container = document.getElementById('pagination');
+  if (!container) return;
+  const totalPages = Math.ceil(total / PageState.itemsPerPage);
+  if (totalPages <= 1) { container.innerHTML = ''; return; }
+
+  let html = `<button class="page-btn ${PageState.currentPage === 1 ? 'disabled' : ''}" onclick="goToPage(${PageState.currentPage - 1})">‹</button>`;
+  for (let i = 1; i <= totalPages; i++) {
+    html += `<button class="page-btn ${i === PageState.currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+  }
+  html += `<button class="page-btn ${PageState.currentPage === totalPages ? 'disabled' : ''}" onclick="goToPage(${PageState.currentPage + 1})">›</button>`;
+  container.innerHTML = html;
+}
+
+function goToPage(page) {
+  const totalPages = Math.ceil(PageState.filteredProducts.length / PageState.itemsPerPage);
+  if (page < 1 || page > totalPages) return;
+  PageState.currentPage = page;
+  renderProducts();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function setCategory(cat, el) {
+  PageState.currentCategory = cat;
+  PageState.currentPage = 1;
+  document.querySelectorAll('.filter-option[data-filter="category"]').forEach(o => o.classList.remove('checked'));
+  el?.classList.add('checked');
+  updatePageHeader();
+  renderProducts();
+  updateActiveFilters();
+}
+
+function toggleBrand(brand, el) {
+  el.classList.toggle('checked');
+  const idx = PageState.currentBrands.indexOf(brand);
+  if (idx > -1) PageState.currentBrands.splice(idx, 1);
+  else PageState.currentBrands.push(brand);
+  PageState.currentPage = 1;
+  renderProducts();
+  updateActiveFilters();
+}
+
+function toggleCondition(cond, el) {
+  el.classList.toggle('checked');
+  const idx = PageState.currentConditions.indexOf(cond);
+  if (idx > -1) PageState.currentConditions.splice(idx, 1);
+  else PageState.currentConditions.push(cond);
+  PageState.currentPage = 1;
+  renderProducts();
+  updateActiveFilters();
+}
+
+function applyPriceFilter() {
+  const min = parseInt(document.getElementById('price-min').value) || 0;
+  const max = parseInt(document.getElementById('price-max').value) || Infinity;
+  PageState.currentMinPrice = min;
+  PageState.currentMaxPrice = max;
+  PageState.currentPage = 1;
+  renderProducts();
+  updateActiveFilters();
+}
+
+function applySorting() {
+  PageState.currentSort = document.getElementById('sort-select').value;
+  renderProducts();
+}
+
+function setView(view) {
+  PageState.currentView = view;
+  const grid = document.getElementById('products-grid');
+  grid.classList.remove('grid-view', 'list-view');
+  grid.classList.add(`${view}-view`);
+  document.getElementById('grid-btn').classList.toggle('active', view === 'grid');
+  document.getElementById('list-btn').classList.toggle('active', view === 'list');
+}
+
+function clearAllFilters() {
+  PageState.currentCategory = 'all';
+  PageState.currentBrands = [];
+  PageState.currentConditions = [];
+  PageState.currentMinPrice = 0;
+  PageState.currentMaxPrice = Infinity;
+  PageState.currentFilters = {};
+  PageState.searchQuery = '';
+  PageState.currentPage = 1;
+
+  document.querySelectorAll('.filter-option').forEach(o => o.classList.remove('checked'));
+  document.getElementById('price-min').value = 0;
+  document.getElementById('price-max').value = 2000;
+
+  updatePageHeader();
+  renderProducts();
+  updateActiveFilters();
+}
+
+function updateActiveFilters() {
+  const container = document.getElementById('active-filters');
+  if (!container) return;
+  const tags = [];
+
+  if (PageState.currentCategory !== 'all') {
+    tags.push(`<span class="active-filter-tag">📂 ${PageState.currentCategory}
+      <span class="active-filter-remove" onclick="setCategory('all')">✕</span>
+    </span>`);
+  }
+
+  PageState.currentConditions.forEach(c => {
+    tags.push(`<span class="active-filter-tag">🏷️ ${c}</span>`);
+  });
+
+  PageState.currentBrands.forEach(b => {
+    tags.push(`<span class="active-filter-tag">${b}</span>`);
+  });
+
+  if (PageState.searchQuery) {
+    tags.push(`<span class="active-filter-tag">🔍 "${PageState.searchQuery}"
+      <span class="active-filter-remove" onclick="PageState.searchQuery='';updatePageHeader();renderProducts();updateActiveFilters();">✕</span>
+    </span>`);
+  }
+
+  container.innerHTML = tags.join('');
+}
+
+function toggleFilterGroup(header) {
+  header.closest('.filter-group').classList.toggle('open');
+}
+
+function toggleMobileFilters() {
+  const sidebar = document.getElementById('filters-sidebar');
+  sidebar.classList.toggle('mobile-open');
+  document.body.style.overflow = sidebar.classList.contains('mobile-open') ? 'hidden' : '';
+}
+</script>
+</body>
+</html>

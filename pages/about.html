@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sobre el Proyecto | CircuitTESCo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/cart.css">
+
+  <style>
+    .about-hero {
+      background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 60%, #1a4a8f 100%);
+      padding: 5rem 0 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero::before {
+      content: '🎓';
+      position: absolute;
+      font-size: 300px;
+      opacity: 0.05;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .about-hero h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 800;
+      color: white;
+      margin-bottom: 1rem;
+    }
+
+    .about-hero p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .about-badge {
+      display: inline-block;
+      padding: .5rem 1.5rem;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      color: rgba(255,255,255,0.9);
+      font-size: .85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-section { background: white; padding: 4rem 0; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .info-card {
+      text-align: center;
+      padding: 2.5rem 2rem;
+      border-radius: 20px;
+      border: 2px solid var(--color-gray-200);
+      transition: all .3s ease;
+    }
+    .info-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-6px);
+    }
+    .info-icon { font-size: 60px; margin-bottom: 1.5rem; }
+    .info-title { font-size: 1.3rem; font-weight: 700; color: var(--color-primary); margin-bottom: .75rem; }
+    .info-desc { font-size: .9rem; color: var(--text-muted); line-height: 1.7; }
+
+    .stats-section {
+      background: linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
+      padding: 4rem 0;
+      text-align: center;
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    .stat-box { color: white; }
+    .stat-number { font-size: 3rem; font-weight: 800; line-height: 1; margin-bottom: .5rem; }
+    .stat-label { font-size: .9rem; opacity: .8; }
+
+    .tech-section { background: var(--color-gray-50); padding: 4rem 0; }
+    .tech-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .tech-card {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 16px;
+      background: white;
+      border: 2px solid transparent;
+      transition: all .3s ease;
+      box-shadow: var(--shadow-xs);
+    }
+    .tech-card:hover {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-md);
+    }
+    .tech-icon { font-size: 48px; margin-bottom: 1rem; }
+    .tech-name { font-weight: 700; margin-bottom: .5rem; color: var(--text-primary); }
+    .tech-desc { font-size: .8rem; color: var(--text-muted); }
+
+    @media (max-width: 1024px) {
+      .tech-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .info-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .info-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .tech-grid, .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-logo">C</div>
+      <div class="brand-text">
+        <span class="brand-name">CircuitTESCo</span>
+        <span class="brand-tagline">Marketplace Universitario</span>
+      </div>
+    </a>
+    <div class="search-bar">
+      <div class="search-bar-inner">
+        <select class="search-select" aria-label="Categoría">
+          <option value="">Todas</option>
+          <option value="microcontroladores">Microcontroladores y Placas</option>
+          <option value="sensores">Sensores y Actuadores</option>
+          <option value="redes">Redes y Conectividad</option>
+          <option value="electronica">Electrónica Digital</option>
+          <option value="herramientas">Herramientas y Medición</option>
+          <option value="kits">Kits Armados por Materia</option>
+        </select>
+        <input type="search" class="search-input" placeholder="Busca sensores, placas, conectividad..." aria-label="Buscar productos">
+        <button type="button" class="search-close-btn" id="search-close-btn" aria-label="Cerrar búsqueda">✕</button>
+        <button type="button" class="search-btn" aria-label="Buscar">
+          🔍 <span class="hidden-mobile">Buscar</span>
+        </button>
+      </div>
+      <div class="search-suggestions"></div>
+    </div>
+    <nav class="navbar-actions" aria-label="Acciones">
+      <button type="button" class="nav-action" onclick="openSellModal()" aria-label="Vender producto">
+        <span class="nav-action-icon">📣</span>
+        <span>Vender</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openUserMenu()" aria-label="Mi cuenta">
+        <span class="nav-action-icon">👤</span>
+        <span>Cuenta</span>
+      </button>
+      <button type="button" class="nav-action" onclick="openMessagesDrawer()" aria-label="Mensajes">
+        <span class="nav-action-icon">📨</span>
+        <span>Mensajes</span>
+        <span class="nav-action-badge messages-count" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobile-overlay"></div>
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menú móvil">
+  <div class="mobile-menu-header">
+    <div class="flex items-center gap-3">
+      <div class="brand-logo" style="width:36px;height:36px;font-size:16px;">C</div>
+      <span style="font-weight:800;font-size:1.1rem;">CircuitTESCo</span>
+    </div>
+    <button class="mobile-menu-close" id="mobile-menu-close" aria-label="Cerrar menú">✕</button>
+  </div>
+  <div class="mobile-nav">
+    <a href="../index.html" class="mobile-nav-link">🏠 Inicio</a>
+    <a href="products.html?cat=microcontroladores" class="mobile-nav-link">🔌 Microcontroladores y Placas</a>
+    <a href="products.html?cat=sensores" class="mobile-nav-link">📡 Sensores y Actuadores</a>
+    <a href="products.html?cat=redes" class="mobile-nav-link">🌐 Redes y Conectividad</a>
+    <a href="products.html?cat=electronica" class="mobile-nav-link">⚡ Electrónica Digital</a>
+    <a href="products.html?cat=herramientas" class="mobile-nav-link">🛠️ Herramientas y Medición</a>
+    <a href="products.html?cat=kits" class="mobile-nav-link">📦 Kits Armados por Materia</a>
+    <a href="products.html?filter=deals" class="mobile-nav-link" style="color:var(--color-secondary)">🔥 Ofertas en Campus</a>
+    <a href="about.html" class="mobile-nav-link">🎓 Sobre el Proyecto</a>
+  </div>
+  <div class="mobile-menu-footer">
+    <div class="mobile-user-info" style="cursor:pointer">
+      <div class="mobile-avatar">👤</div>
+      <div>
+        <div style="font-weight:600;font-size:.9rem;">Mi Cuenta</div>
+        <div style="font-size:.8rem;color:var(--text-muted)">Inicia sesión para más beneficios</div>
+      </div>
+    </div>
+    <div class="flex gap-3">
+      <button type="button" class="btn btn-outline w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openMessagesDrawer();">📨 Mensajes</button>
+      <button type="button" class="btn btn-primary w-full" style="font-size:.8rem;" onclick="closeMobileMenu(); openSellModal();">📣 Vender</button>
+    </div>
+  </div>
+</nav>
+
+<!-- About Hero -->
+<section class="about-hero">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="about-badge">🎓 Proyecto Estudiantil · ITIC / ISC · 2026-2027</div>
+    <h1>Sobre CircuitTESCo</h1>
+    <p>Marketplace universitario tipo Facebook Marketplace para alumnos y personal del Tecnológico de Estudios Superiores de Coacalco</p>
+    <div style="margin-top:2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="../index.html" class="btn btn-secondary btn-lg">🏠 Visitar Marketplace</a>
+      <a href="products.html" class="btn btn-outline btn-lg" style="border-color:rgba(255,255,255,0.5);color:white;">📦 Ver Catálogo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Info Cards -->
+<section class="info-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Enfoque Universitario</div>
+      <h2 class="section-title">¿Qué es <span class="highlight">CircuitTESCo</span>?</h2>
+      <p style="color:var(--text-muted);max-width:640px;margin:.75rem auto 0;line-height:1.7;">
+        Una plataforma colaborativa para comprar, vender e intercambiar microcontroladores, sensores,
+        herramientas y kits de laboratorio entre estudiantes y personal con correo institucional <strong>@tesco.edomex.gob.mx</strong>.
+      </p>
+    </div>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">📣</div>
+        <div class="info-title">Publica en Segundos</div>
+        <p class="info-desc">
+          Con la plantilla de venta vista previa tipo catálogo, cualquier estudiante puede publicar material que ya no use y mostrarlo de inmediato.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">📨</div>
+        <div class="info-title">Mensajería Directa</div>
+        <p class="info-desc">
+          Ventana flotante de chats entre comprador y vendedor para acordar entregas rápidas en edificios, laboratorios o cafetería del TESCo.
+        </p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🎓</div>
+        <div class="info-title">Comunidad Verificada</div>
+        <p class="info-desc">
+          Acceso con correo institucional o cuenta Google, optimizado para escritorio y móvil con menú flotante tipo dock.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section class="stats-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <h2 style="font-size:2rem;font-weight:800;color:white;margin-bottom:.5rem;">CircuitTESCo en Números</h2>
+      <p style="color:rgba(255,255,255,0.7);">Pensado para las prácticas de ingeniería</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-number">24+</div>
+        <div class="stat-label">Artículos Base</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">6</div>
+        <div class="stat-label">Categorías de Lab</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">$0</div>
+        <div class="stat-label">Costo Entrega Campus</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Responsivo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="tech-section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <div class="section-label">Funcionalidades</div>
+      <h2 class="section-title">Herramientas del <span class="highlight">Marketplace</span></h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <div class="tech-icon">📣</div>
+        <div class="tech-name">Plantilla de Venta</div>
+        <div class="tech-desc">Formulario con tarjeta en vivo idéntica al catálogo y publicación instantánea</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📨</div>
+        <div class="tech-name">Chat Flotante</div>
+        <div class="tech-desc">Lista de conversaciones y chat abierto dentro de la misma ventana lateral</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">👤</div>
+        <div class="tech-name">Cuenta y Google</div>
+        <div class="tech-desc">Inicio de sesión, registro institucional, acceso rápido con Google y cierre de sesión</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-icon">📱</div>
+        <div class="tech-name">Dock con Lupa</div>
+        <div class="tech-desc">Menú flotante móvil con efecto lupa: Inicio, Vender, Cuenta, Mensajes y Menú</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Messages Drawer -->
+<div class="cart-overlay" id="messages-overlay"></div>
+<aside class="cart-drawer messages-drawer" id="messages-drawer" aria-label="Mensajes del Marketplace"></aside>
+
+<button class="scroll-top" id="scroll-top" title="Volver arriba">↑</button>
+
+<!-- Mobile Floating Dock -->
+<nav class="mobile-floating-dock" id="mobile-floating-dock" aria-label="Navegación móvil flotante">
+  <button type="button" class="dock-item" data-dock="inicio" aria-label="Inicio">
+    <span class="dock-icon">🏠</span>
+    <span class="dock-label">Inicio</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="vender" aria-label="Vender">
+    <span class="dock-icon">📣</span>
+    <span class="dock-label">Vender</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="cuenta" aria-label="Cuenta">
+    <span class="dock-icon">👤</span>
+    <span class="dock-label">Cuenta</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="mensajes" aria-label="Mensajes">
+    <span class="dock-icon">📨</span>
+    <span class="dock-label">Mensajes</span>
+    <span class="dock-badge messages-count" style="display:none">0</span>
+  </button>
+  <button type="button" class="dock-item" data-dock="menu" aria-label="Menú">
+    <span class="dock-icon">🗂️</span>
+    <span class="dock-label">Menú</span>
+  </button>
+</nav>
+
+<div id="toast-container"></div>
+
+<footer class="footer" style="padding-top:3rem;">
+  <div class="container">
+    <div class="footer-bottom" style="border:none;padding:1.5rem 0;">
+      <div class="footer-bottom-inner">
+        <p class="footer-copyright">© 2026-2027 <strong>CircuitTESCo</strong> · Proyecto Estudiantil ITIC / ISC · Tecnológico de Estudios Superiores de Coacalco</p>
+        <div class="footer-bottom-links">
+          <a href="../index.html" class="footer-bottom-link">Inicio</a>
+          <a href="products.html" class="footer-bottom-link">Catálogo</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>

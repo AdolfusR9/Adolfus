@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acuerdo de Pago | CircuitTESCo</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💳</text></svg>">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/cart.css">
+
+  <style>
+    .checkout-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: var(--space-8);
+      align-items: start;
+      padding: var(--space-8) 0 var(--space-16);
+    }
+
+    .checkout-form-section {
+      background: var(--color-white);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .checkout-step {
+      border-bottom: 1px solid var(--color-gray-200);
+    }
+
+    .checkout-step:last-child { border-bottom: none; }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      padding: var(--space-5) var(--space-6);
+      background: var(--color-gray-50);
+      cursor: pointer;
+      user-select: none;
+      transition: background var(--transition-fast);
+    }
+
+    .step-header:hover { background: var(--color-gray-100); }
+
+    .step-header.active { background: var(--color-white); }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--color-gray-200);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+    }
+
+    .step-number.active {
+      background: var(--color-primary);
+      color: white;
+    }
+
+    .step-number.completed {
+      background: var(--color-success);
+      color: white;
+    }
+
+    .step-title {
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-base);
+    }
+
+    .step-subtitle {
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+    }
+
+    .step-body {
+      padding: var(--space-6);
+      display: none;
+    }
+
+    .step-body.active { display: block; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    .form-row-3 {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    /* Payment methods */
+    .payment-methods {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+
+    .payment-method {
+      border: 2px solid var(--color-gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .payment-method:hover { border-color: var(--color-primary); }
+
+    .payment-method.selected {
+      border-color: var(--color-primary);
+      background: rgba(26,58,107,0.05);
+    }
+
+    .payment-method-icon { font-size: 24px; }
+
+    .card-fields {
+      display: none;
+    }
+
+    .card-fields.visible { display: block; }
+
+    .card-number-wrap {
+      position: relative;
+    }
+
+    .card-type-icon {
+      position: absolute;
+      right: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+    }
+
+    /* Shipping options */
+    .shipping-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .shipping-option {
+      border: 2px solid var(--color-gray-200);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .shipping-option:hover { border-color: var(--color-primary); }
+
+    .shipping-option.selected {
+      border-color: var(--color-primary);
+      background: rgba(26,58,107,0.05);
+    }
+
+    .shipping-option-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid var(--color-gray-300);
+      flex-shrink: 0;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .shipping-option.selected .shipping-option-radio {
+      border-color: var(--color-primary);
+      background: var(--color-primary);
+    }
+
+    .shipping-option.selected .shipping-option-radio::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: white;
+    }
+
+    .shipping-name { font-weight: var(--font-weight-semibold); }
+    .shipping-desc { font-size: var(--font-size-xs); color: var(--text-muted); }
+    .shipping-price { margin-left: auto; font-weight: var(--font-weight-bold); color: var(--color-primary); }
+
+    /* Order Summary */
+    .order-summary {
+      background: var(--color-white);
+      border-radius: var(--radius-2xl);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: calc(var(--navbar-height) + 20px);
+      overflow: hidden;
+    }
+
+    .order-summary-header {
+      padding: var(--space-5) var(--space-6);
+      background: var(--color-primary-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .order-summary-header h3 {
+      color: white;
+      font-size: var(--font-size-lg);
+    }
+
+    .order-items {
+      padding: var(--space-5) var(--space-6);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .order-item {
+      display: flex;
+      gap: var(--space-3);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--color-gray-100);
+    }
+
+    .order-item:last-child { border-bottom: none; }
+
+    .order-item-img {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-md);
+      background: var(--color-gray-50);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+      border: 1px solid var(--color-gray-200);
+    }
+
+    .order-item-info { flex: 1; min-width: 0; }
+    .order-item-name { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); }
+    .order-item-qty { font-size: var(--font-size-xs); color: var(--text-muted); }
+    .order-item-price { font-weight: var(--font-weight-bold); color: var(--color-primary); font-size: var(--font-size-sm); flex-shrink: 0; }
+
+    .order-totals {
+      padding: var(--space-5) var(--space-6);
+      border-top: 1px solid var(--color-gray-200);
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      padding: var(--space-2) 0;
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+
+    .order-row.total {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--text-primary);
+      border-top: 2px solid var(--color-gray-200);
+      margin-top: var(--space-2);
+      padding-top: var(--space-4);
+    }
+
+    .secure-badges {
+      padding: var(--space-5) var(--space-6);
+      border-top: 1px solid var(--color-gray-200);
+      background: var(--color-gray-50);
+    }
+
+    .secure-badge-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: var(--font-size-xs);
+      color: var(--text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    /* Success Modal */
+    .success-modal {
+      text-align: center;
+      padding: var(--space-10);
+    }
+
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: var(--space-5);
+      animation: scaleIn 0.5s ease;
+    }
+
+    .success-title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--color-success);
+      margin-bottom: var(--space-3);
+    }
+
+    .order-number {
+      font-size: var(--font-size-lg);
+      background: var(--color-gray-100);
+      padding: var(--space-3) var(--space-6);
+      border-radius: var(--radius-full);
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-5);
+    }
+
+    @media (max-width: 1024px) {
+      .checkout-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .order-summary { position: static; }
+    }
+
+    @media (max-width: 768px) {
+      .form-row, .form-row-3 { grid-template-columns: 1fr; }
+      .payment-methods { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar simplificado -->
+<header class="navbar">
+  <div class="container navbar-inner">
+    <a href="../index.html" class="navbar-brand">
+      <div class="brand-logo">C</div>
+      <div class="brand-text">
+        <span class="brand-name">CircuitTESCo</span>
+        <span class="brand-tagline">Marketplace TESCo</span>
+      </div>
+    </a>
+    <div style="display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--text-muted);">
+      <span>🔒 Conexión SSL Segura</span>
+      <span>|</span>
+      <span>💳 Pago Encriptado</span>
+    </div>
+  </div>
+</header>
+
+<!-- Page Header -->
+<div style="background:linear-gradient(135deg,var(--color-primary-dark),var(--color-primary));padding:1.5rem 0;color:white;">
+  <div class="container">
+    <div class="breadcrumb" style="color:rgba(255,255,255,0.7);margin-bottom:.5rem;">
+      <a href="../index.html" style="color:rgba(255,255,255,0.7)">Inicio</a>
+      <span class="breadcrumb-sep">›</span>
+      <span style="color:rgba(255,255,255,0.7)">Carrito</span>
+      <span class="breadcrumb-sep">›</span>
+      <span style="color:white;">Pago</span>
+    </div>
+    <h1 style="font-size:1.75rem;font-weight:800;color:white;">💳 Finalizar Compra</h1>
+  </div>
+</div>
+
+<!-- Steps indicator -->
+<div style="background:white;border-bottom:1px solid var(--color-gray-200);padding:1rem 0;">
+  <div class="container">
+    <div style="display:flex;align-items:center;gap:.5rem;font-size:.8rem;font-weight:600;">
+      <span style="color:var(--color-primary);">✓ Carrito</span>
+      <span style="color:var(--color-gray-400);">›</span>
+      <span style="color:var(--color-primary);">📦 Envío & Pago</span>
+      <span style="color:var(--color-gray-400);">›</span>
+      <span style="color:var(--color-gray-400);">✅ Confirmación</span>
+    </div>
+  </div>
+</div>
+
+<main style="background:var(--color-gray-50);">
+  <div class="container">
+    <div class="checkout-wrapper">
+
+      <!-- ===== FORMULARIO ===== -->
+      <div class="checkout-form-section">
+
+        <!-- Paso 1: Datos personales -->
+        <div class="checkout-step">
+          <div class="step-header active" onclick="toggleStep(1)">
+            <div class="step-number active" id="step-num-1">1</div>
+            <div>
+              <div class="step-title">👤 Datos de Contacto</div>
+              <div class="step-subtitle">Información para tu pedido</div>
+            </div>
+          </div>
+          <div class="step-body active" id="step-body-1">
+            <div class="form-row" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label class="form-label">Nombre *</label>
+                <input type="text" class="form-control" placeholder="Tu nombre" id="first-name" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Apellidos *</label>
+                <input type="text" class="form-control" placeholder="Tus apellidos" id="last-name" required>
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label class="form-label">Correo Electrónico *</label>
+                <input type="email" class="form-control" placeholder="tu@correo.com" id="email" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Teléfono *</label>
+                <input type="tel" class="form-control" placeholder="+52 (55) 0000-0000" id="phone" required>
+              </div>
+            </div>
+            <div style="margin-bottom:1rem;">
+              <label style="display:flex;align-items:center;gap:.5rem;cursor:pointer;font-size:.9rem;">
+                <input type="checkbox" id="create-account" style="width:16px;height:16px;">
+                Crear cuenta para compras futuras más rápidas
+              </label>
+            </div>
+            <button class="btn btn-primary" onclick="goStep(2)">
+              Continuar con Envío →
+            </button>
+          </div>
+        </div>
+
+        <!-- Paso 2: Dirección de envío -->
+        <div class="checkout-step">
+          <div class="step-header" onclick="toggleStep(2)">
+            <div class="step-number" id="step-num-2">2</div>
+            <div>
+              <div class="step-title">🚚 Dirección de Envío</div>
+              <div class="step-subtitle">¿Dónde entregamos?</div>
+            </div>
+          </div>
+          <div class="step-body" id="step-body-2">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="form-label">Calle y número *</label>
+              <input type="text" class="form-control" placeholder="Av. Ejemplo 123, Int. 4" id="street" required>
+            </div>
+            <div class="form-row" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label class="form-label">Colonia *</label>
+                <input type="text" class="form-control" placeholder="Nombre de la colonia" id="colony" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Código Postal *</label>
+                <input type="text" class="form-control" placeholder="55700" id="zip" maxlength="5" required>
+              </div>
+            </div>
+            <div class="form-row" style="margin-bottom:1rem;">
+              <div class="form-group">
+                <label class="form-label">Ciudad / Municipio *</label>
+                <input type="text" class="form-control" placeholder="Coacalco de Berriozábal" id="city" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Estado *</label>
+                <select class="form-control" id="state" required>
+                  <option value="">Selecciona tu estado</option>
+                  <option value="CMX" selected>Ciudad de México</option>
+                  <option value="MEX">Estado de México</option>
+                  <option value="HGO">Hidalgo</option>
+                  <option value="MOR">Morelos</option>
+                  <option value="PUE">Puebla</option>
+                  <option value="QRO">Querétaro</option>
+                  <option value="TLA">Tlaxcala</option>
+                  <option value="VER">Veracruz</option>
+                  <option value="JAL">Jalisco</option>
+                  <option value="NL">Nuevo León</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group" style="margin-bottom:1.5rem;">
+              <label class="form-label">Referencias (opcional)</label>
+              <input type="text" class="form-control" placeholder="Entre calles, color de fachada, etc." id="references">
+            </div>
+
+            <h4 style="margin-bottom:1rem;font-size:.95rem;">Opciones de Envío</h4>
+            <div class="shipping-options">
+              <div class="shipping-option selected" onclick="selectShipping(this, 0, 'Estándar')">
+                <div class="shipping-option-radio"></div>
+                <div>
+                  <div class="shipping-name">📦 Envío Estándar</div>
+                  <div class="shipping-desc">3-5 días hábiles</div>
+                </div>
+                <div class="shipping-price" id="shipping-std-price">Calculando...</div>
+              </div>
+              <div class="shipping-option" onclick="selectShipping(this, 199, 'Express')">
+                <div class="shipping-option-radio"></div>
+                <div>
+                  <div class="shipping-name">⚡ Envío Express</div>
+                  <div class="shipping-desc">1-2 días hábiles</div>
+                </div>
+                <div class="shipping-price">$199</div>
+              </div>
+              <div class="shipping-option" onclick="selectShipping(this, 349, 'Mismo Día')">
+                <div class="shipping-option-radio"></div>
+                <div>
+                  <div class="shipping-name">🏃 Mismo Día</div>
+                  <div class="shipping-desc">Solo CDMX y Área Metropolitana</div>
+                </div>
+                <div class="shipping-price">$349</div>
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="goStep(1)">← Regresar</button>
+              <button class="btn btn-primary" onclick="goStep(3)">Continuar con Pago →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Pago -->
+        <div class="checkout-step">
+          <div class="step-header" onclick="toggleStep(3)">
+            <div class="step-number" id="step-num-3">3</div>
+            <div>
+              <div class="step-title">💳 Método de Pago</div>
+              <div class="step-subtitle">Elige tu forma de pago preferida</div>
+            </div>
+          </div>
+          <div class="step-body" id="step-body-3">
+            <div class="payment-methods">
+              <div class="payment-method selected" onclick="selectPayment(this, 'card')">
+                <span class="payment-method-icon">💳</span>
+                <span>Tarjeta Crédito/Débito</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this, 'paypal')">
+                <span class="payment-method-icon">🅿️</span>
+                <span>PayPal</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this, 'oxxo')">
+                <span class="payment-method-icon">🏪</span>
+                <span>OXXO Pay</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this, 'spei')">
+                <span class="payment-method-icon">🏦</span>
+                <span>SPEI / Transferencia</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this, 'meses')">
+                <span class="payment-method-icon">📅</span>
+                <span>Meses sin intereses</span>
+              </div>
+              <div class="payment-method" onclick="selectPayment(this, 'mp')">
+                <span class="payment-method-icon">💚</span>
+                <span>MercadoPago</span>
+              </div>
+            </div>
+
+            <!-- Card Fields -->
+            <div class="card-fields visible" id="card-fields">
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label class="form-label">Número de Tarjeta *</label>
+                <div class="card-number-wrap">
+                  <input type="text" class="form-control" placeholder="0000 0000 0000 0000"
+                    id="card-number" maxlength="19" oninput="formatCardNumber(this)">
+                  <span class="card-type-icon" id="card-type-icon">💳</span>
+                </div>
+              </div>
+              <div class="form-row" style="margin-bottom:1rem;">
+                <div class="form-group">
+                  <label class="form-label">Fecha de Vencimiento *</label>
+                  <input type="text" class="form-control" placeholder="MM/AA" maxlength="5"
+                    oninput="formatExpiry(this)">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">CVV *</label>
+                  <input type="text" class="form-control" placeholder="123" maxlength="4" id="cvv">
+                </div>
+              </div>
+              <div class="form-group" style="margin-bottom:1rem;">
+                <label class="form-label">Nombre en la Tarjeta *</label>
+                <input type="text" class="form-control" placeholder="Como aparece en tu tarjeta" id="card-name">
+              </div>
+
+              <!-- MSI options -->
+              <div style="margin-bottom:1rem;">
+                <label class="form-label">Meses sin intereses (con tarjetas participantes)</label>
+                <select class="form-control" id="msi-select">
+                  <option value="1">Pago de contado</option>
+                  <option value="3">3 MSI</option>
+                  <option value="6">6 MSI</option>
+                  <option value="9">9 MSI</option>
+                  <option value="12">12 MSI (compras +$3,000)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- OXXO Instructions -->
+            <div id="oxxo-fields" style="display:none;padding:1.5rem;background:var(--color-gray-50);border-radius:var(--radius-lg);text-align:center;">
+              <div style="font-size:48px;margin-bottom:1rem;">🏪</div>
+              <h4 style="margin-bottom:.5rem;">Pago en OXXO</h4>
+              <p style="font-size:.9rem;color:var(--text-muted);">
+                Al confirmar tu pedido recibirás una referencia de pago por correo. 
+                Tienes 48 horas para realizar el pago en cualquier tienda OXXO.
+              </p>
+            </div>
+
+            <!-- SPEI Instructions -->
+            <div id="spei-fields" style="display:none;padding:1.5rem;background:var(--color-gray-50);border-radius:var(--radius-lg);">
+              <div style="font-size:48px;margin-bottom:1rem;text-align:center;">🏦</div>
+              <h4 style="margin-bottom:.5rem;text-align:center;">Transferencia SPEI</h4>
+              <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:.5rem;">
+                Al confirmar tu pedido recibirás los datos bancarios por correo.
+              </p>
+              <div style="font-size:.85rem;color:var(--text-secondary);">
+                <strong>Banco:</strong> BBVA México<br>
+                <strong>CLABE:</strong> 012345678901234567 (simulada)<br>
+                <strong>Referencia:</strong> Se genera al confirmar
+              </div>
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
+              <button class="btn btn-outline" onclick="goStep(2)">← Regresar</button>
+              <button class="btn btn-primary btn-lg flex-1" onclick="placeOrder()">
+                🔒 Confirmar Pedido
+              </button>
+            </div>
+
+            <div style="margin-top:1rem;text-align:center;font-size:.8rem;color:var(--text-muted);">
+              🔐 Tu información está protegida con encriptación SSL 256-bit
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== RESUMEN DEL PEDIDO ===== -->
+      <div class="order-summary">
+        <div class="order-summary-header">
+          <span style="font-size:24px;">📋</span>
+          <h3>Resumen del Pedido</h3>
+        </div>
+
+        <div class="order-items" id="checkout-order-items">
+          <!-- Se genera con JS -->
+        </div>
+
+        <!-- Promo code -->
+        <div style="padding:1rem 1.5rem;border-top:1px solid var(--color-gray-200);">
+          <div style="display:flex;gap:.5rem;">
+            <input type="text" class="form-control" id="checkout-promo" placeholder="Código de descuento" style="font-size:.85rem;">
+            <button class="btn btn-primary btn-sm" onclick="applyCheckoutPromo()">Aplicar</button>
+          </div>
+        </div>
+
+        <div class="order-totals">
+          <div class="order-row">
+            <span>Subtotal (<span id="checkout-items-count">0</span> artículos)</span>
+            <span id="checkout-subtotal">$0</span>
+          </div>
+          <div class="order-row" id="checkout-discount-row" style="display:none;color:var(--color-success)">
+            <span>Descuento</span>
+            <span id="checkout-discount">-$0</span>
+          </div>
+          <div class="order-row">
+            <span>Envío</span>
+            <span id="checkout-shipping-price">Calculando...</span>
+          </div>
+          <div class="order-row total">
+            <span>Total a Pagar</span>
+            <span id="checkout-total">$0</span>
+          </div>
+          <div style="text-align:right;font-size:.75rem;color:var(--color-success);margin-top:.25rem;" id="checkout-msi-label"></div>
+        </div>
+
+        <div class="secure-badges">
+          <div class="secure-badge-row">🔒 Pago 100% seguro y encriptado</div>
+          <div class="secure-badge-row">↩️ 30 días para devoluciones sin preguntas</div>
+          <div class="secure-badge-row">🛡️ Productos con garantía oficial</div>
+          <div class="secure-badge-row">📦 Rastreo en tiempo real de tu pedido</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-backdrop" id="success-modal">
+  <div class="modal">
+    <div class="success-modal">
+      <div class="success-icon animate-float">✅</div>
+      <div class="success-title">¡Pedido Confirmado!</div>
+      <p style="margin-bottom:1rem;color:var(--text-secondary);">Tu pedido ha sido registrado exitosamente.</p>
+      <div class="order-number" id="success-order-number">TES-2024-0001</div>
+      <p style="font-size:.9rem;color:var(--text-muted);margin-bottom:2rem;">
+        Recibirás un correo de confirmación con todos los detalles y el número de rastreo.
+        <br><br>
+        🎓 <strong>¡Gracias por comprar en TESCo Tech Store!</strong>
+      </p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="../index.html" class="btn btn-primary">🏠 Volver al Inicio</a>
+        <button class="btn btn-outline" onclick="closeModal('success-modal')">Ver Detalles</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script>
+let checkoutState = {
+  currentStep: 1,
+  selectedShipping: 0,
+  selectedPayment: 'card',
+  discount: 0,
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderCheckoutItems();
+  updateCheckoutTotals();
+
+  // Verificar que hay productos en el carrito
+  const cart = JSON.parse(localStorage.getItem('tesco_cart') || '[]');
+  if (cart.length === 0) {
+    showToast('Tu carrito está vacío. Agrega productos antes de pagar.', 'warning');
+    setTimeout(() => { window.location.href = '../index.html'; }, 2000);
+  }
+});
+
+function renderCheckoutItems() {
+  const cart = JSON.parse(localStorage.getItem('tesco_cart') || '[]');
+  const container = document.getElementById('checkout-order-items');
+  if (!container) return;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<p style="text-align:center;padding:2rem;color:var(--text-muted);">Sin productos</p>';
+    return;
+  }
+
+  container.innerHTML = cart.map(item => {
+    const p = STORE_DATA.products.find(p => p.id === item.id);
+    if (!p) return '';
+    return `
+      <div class="order-item">
+        <div class="order-item-img">${p.image}</div>
+        <div class="order-item-info">
+          <div class="order-item-name">${p.name}</div>
+          <div class="order-item-qty">Cant: ${item.quantity} · ${p.brand}</div>
+        </div>
+        <div class="order-item-price">${new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:0}).format(p.price * item.quantity)}</div>
+      </div>
+    `;
+  }).join('');
+
+  const totalItems = cart.reduce((s, i) => s + i.quantity, 0);
+  document.getElementById('checkout-items-count').textContent = totalItems;
+}
+
+function updateCheckoutTotals() {
+  const cart = JSON.parse(localStorage.getItem('tesco_cart') || '[]');
+  const subtotal = cart.reduce((s, item) => {
+    const p = STORE_DATA.products.find(p => p.id === item.id);
+    return s + (p ? p.price * item.quantity : 0);
+  }, 0);
+
+  const shipping = subtotal >= 1500 ? 0 : checkoutState.selectedShipping;
+  const total = subtotal - checkoutState.discount + shipping;
+
+  const fmt = n => new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:0}).format(n);
+
+  document.getElementById('checkout-subtotal').textContent = fmt(subtotal);
+  document.getElementById('checkout-total').textContent = fmt(total);
+  document.getElementById('checkout-shipping-price').textContent = shipping === 0 ? '🎉 GRATIS' : fmt(shipping);
+  
+  if (checkoutState.discount > 0) {
+    document.getElementById('checkout-discount-row').style.display = 'flex';
+    document.getElementById('checkout-discount').textContent = `-${fmt(checkoutState.discount)}`;
+  }
+
+  // Update shipping std price
+  const stdEl = document.getElementById('shipping-std-price');
+  if (stdEl) stdEl.textContent = subtotal >= 1500 ? '🎉 GRATIS' : '$99';
+
+  // MSI label
+  const msiSelect = document.getElementById('msi-select');
+  const msiLabel = document.getElementById('checkout-msi-label');
+  if (msiSelect && msiLabel && msiSelect.value !== '1') {
+    const msi = parseInt(msiSelect.value);
+    const monthly = total / msi;
+    msiLabel.textContent = `${msi} MSI: ${fmt(monthly)}/mes`;
+  }
+}
+
+function goStep(step) {
+  // Validar paso actual
+  if (step === 2 && !validateStep1()) return;
+  if (step === 3 && !validateStep2()) return;
+
+  // Desactivar todos
+  for (let i = 1; i <= 3; i++) {
+    document.getElementById(`step-body-${i}`).classList.remove('active');
+    document.getElementById(`step-num-${i}`).classList.remove('active');
+    if (i < step) {
+      document.getElementById(`step-num-${i}`).classList.add('completed');
+      document.getElementById(`step-num-${i}`).textContent = '✓';
+    } else {
+      document.getElementById(`step-num-${i}`).classList.remove('completed');
+      document.getElementById(`step-num-${i}`).textContent = i;
+    }
+  }
+
+  document.getElementById(`step-body-${step}`).classList.add('active');
+  document.getElementById(`step-num-${step}`).classList.add('active');
+  checkoutState.currentStep = step;
+
+  document.querySelector('.checkout-form-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function toggleStep(step) {
+  if (step <= checkoutState.currentStep) {
+    goStep(step);
+  }
+}
+
+function validateStep1() {
+  const fields = ['first-name', 'last-name', 'email', 'phone'];
+  for (const id of fields) {
+    const el = document.getElementById(id);
+    if (!el?.value.trim()) {
+      showToast(`Completa el campo: ${el?.labels?.[0]?.textContent || id}`, 'error');
+      el?.focus();
+      return false;
+    }
+  }
+  const email = document.getElementById('email').value;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast('Ingresa un correo electrónico válido', 'error');
+    return false;
+  }
+  return true;
+}
+
+function validateStep2() {
+  const fields = ['street', 'colony', 'zip', 'city'];
+  for (const id of fields) {
+    const el = document.getElementById(id);
+    if (!el?.value.trim()) {
+      showToast('Completa tu dirección de envío completa', 'error');
+      el?.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+function selectShipping(el, price, label) {
+  document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  checkoutState.selectedShipping = price;
+  updateCheckoutTotals();
+}
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.payment-method').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  checkoutState.selectedPayment = method;
+
+  // Show/hide relevant fields
+  document.getElementById('card-fields').classList.remove('visible');
+  document.getElementById('oxxo-fields').style.display = 'none';
+  document.getElementById('spei-fields').style.display = 'none';
+
+  if (method === 'card' || method === 'meses') {
+    document.getElementById('card-fields').classList.add('visible');
+  } else if (method === 'oxxo') {
+    document.getElementById('oxxo-fields').style.display = 'block';
+  } else if (method === 'spei') {
+    document.getElementById('spei-fields').style.display = 'block';
+  } else if (method === 'paypal') {
+    showToast('Serás redirigido a PayPal al confirmar tu pedido 🅿️', 'info');
+  } else if (method === 'mp') {
+    showToast('Serás redirigido a MercadoPago al confirmar tu pedido 💚', 'info');
+  }
+}
+
+function formatCardNumber(input) {
+  let value = input.value.replace(/\D/g, '').substring(0, 16);
+  value = value.replace(/(.{4})/g, '$1 ').trim();
+  input.value = value;
+
+  // Detectar tipo de tarjeta
+  const icon = document.getElementById('card-type-icon');
+  if (!icon) return;
+  if (/^4/.test(value)) icon.textContent = '💳';
+  else if (/^5[1-5]/.test(value)) icon.textContent = '💳';
+  else if (/^3[47]/.test(value)) icon.textContent = '💳';
+  else icon.textContent = '💳';
+}
+
+function formatExpiry(input) {
+  let value = input.value.replace(/\D/g, '');
+  if (value.length >= 2) value = value.slice(0, 2) + '/' + value.slice(2, 4);
+  input.value = value;
+}
+
+function applyCheckoutPromo() {
+  const code = document.getElementById('checkout-promo').value.trim().toUpperCase();
+  const promoCodes = {
+    'TESCO10': 10,
+    'ESTUDIANTE15': 15,
+    'BIENVENIDO': 5,
+  };
+
+  const discount = promoCodes[code];
+  if (!discount) {
+    showToast('Código de promoción inválido', 'error');
+    return;
+  }
+
+  const cart = JSON.parse(localStorage.getItem('tesco_cart') || '[]');
+  const subtotal = cart.reduce((s, item) => {
+    const p = STORE_DATA.products.find(p => p.id === item.id);
+    return s + (p ? p.price * item.quantity : 0);
+  }, 0);
+
+  checkoutState.discount = Math.round(subtotal * discount / 100);
+  updateCheckoutTotals();
+  showToast(`✅ Código "${code}" aplicado: ${discount}% de descuento`, 'success');
+}
+
+function placeOrder() {
+  if (!validateStep1()) { goStep(1); return; }
+  if (!validateStep2()) { goStep(2); return; }
+
+  // Simulación de procesamiento
+  const btn = event.target;
+  btn.disabled = true;
+  btn.textContent = '⏳ Procesando...';
+
+  setTimeout(() => {
+    // Generar número de pedido
+    const orderNum = `TES-2024-${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`;
+    document.getElementById('success-order-number').textContent = orderNum;
+
+    // Limpiar carrito
+    localStorage.removeItem('tesco_cart');
+
+    // Mostrar modal de éxito
+    document.getElementById('success-modal').classList.add('active');
+
+    btn.disabled = false;
+    btn.textContent = '🔒 Confirmar Pedido';
+  }, 2000);
+}
+
+// MSI change listener
+document.getElementById('msi-select')?.addEventListener('change', updateCheckoutTotals);
+</script>
+</body>
+</html>
